@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <!-- ======================================================================
+       SEÇÃO 1: METADADOS, FONTES E ESTILOS
+       ====================================================================== -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>One Piece RPG — Sistema d20</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=Inter:wght@300;400;500;600;700&family=Pirata+One&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="theme.css" />
+  <link rel="stylesheet" href="polish.css" />
+</head>
+<body>
+
+  <!-- ========================================================================
+       SEÇÃO 2: HERO BANNER DINÂMICO & NAVEGAÇÃO DE ABAS
+       ======================================================================== -->
+  <header class="hero-banner" id="heroBanner">
+    <div class="sky-layer" aria-hidden="true">
+      <div class="aurora-glow" id="auroraGlow"></div>
+      <div class="stars-container" id="starsContainer"></div>
+      <div class="sun-element" id="sunElement"></div>
+      <div class="clouds"><i></i><i></i><i></i></div>
+    </div>
+
+    <nav class="top-navbar">
+      <div class="brand">
+        <span class="brand-icon">🏴‍☠️</span>
+        <div>
+          <h1>ONE PIECE RPG</h1>
+          <p>Sistema Oficial d20 • Grand Line</p>
+        </div>
+      </div>
+      
+      <div class="tab-selector">
+        <button type="button" class="tab-btn active" id="tabBtnPlayer" data-tab="player">👤 Visão do Jogador</button>
+        <button type="button" class="tab-btn" id="tabBtnMaster" data-tab="master">📜 Visão do Mestre</button>
+      </div>
+
+      <div class="session-badge">
+        <span id="timeBadge">☀️ Modo Diurno</span>
+      </div>
+    </nav>
+
+    <div class="banner-scene" aria-hidden="true">
+      <svg viewBox="0 0 1200 320" preserveAspectRatio="xMidYMax slice" class="merry-svg">
+        <defs>
+          <linearGradient id="oceanGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#075985" />
+            <stop offset="45%" stop-color="#0369a1" />
+            <stop offset="100%" stop-color="#041e3a" />
+          </linearGradient>
+          <linearGradient id="sailGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#e0f2fe" />
+            <stop offset="100%" stop-color="#93c5fd" />
+          </linearGradient>
+          <filter id="glow">
+            <feGaussianBlur stdDeviation="3.5" result="coloredBlur" />
+            <feMerge>
+              <feMergeNode in="coloredBlur" />
+              <feMergeNode in="SourceGraphic" />
+            </feMerge>
+          </filter>
+        </defs>
+
+        <path d="M120 225 L165 182 L195 225 Z" fill="#063961" opacity="0.85" />
+        <path d="M930 225 L975 185 L1045 190 L1085 225 Z" fill="#063961" opacity="0.85" />
+        <circle cx="1055" cy="175" r="5" fill="#38bdf8" opacity="0.25" />
+        <circle cx="1062" cy="162" r="7" fill="#38bdf8" opacity="0.2" />
+
+        <rect x="0" y="225" width="1200" height="95" fill="url(#oceanGrad)" />
+        <line x1="0" y1="225" x2="1200" y2="225" stroke="#38bdf8" stroke-width="2" opacity="0.7" />
+
+        <rect x="210" y="255" width="14" height="14" transform="rotate(45 217 262)" fill="#e0f2fe" filter="url(#glow)" />
+        <rect x="370" y="246" width="7" height="7" transform="rotate(45 373 249)" fill="#7dd3fc" opacity="0.8" />
+        <rect x="850" y="252" width="8" height="8" transform="rotate(45 854 256)" fill="#7dd3fc" opacity="0.85" />
+        <rect x="1030" y="258" width="10" height="10" transform="rotate(45 1035 263)" fill="#e0f2fe" filter="url(#glow)" />
+
+        <ellipse cx="600" cy="233" rx="95" ry="12" fill="#021933" opacity="0.65" />
+
+        <g class="ship-group">
+          <rect x="596" y="105" width="8" height="90" fill="#451a03" />
+          <rect x="658" y="138" width="5" height="58" fill="#451a03" />
+          <path d="M604 106 L628 111 L604 118 Z" fill="#0f172a" />
+          <path d="M562 122 Q600 116 638 122 L644 176 Q600 170 556 176 Z" fill="url(#sailGrad)" />
+          <ellipse cx="600" cy="141" rx="15" ry="4.5" fill="#facc15" />
+          <path d="M590 141 A10 9 0 0 1 610 141 Z" fill="#facc15" />
+          <rect x="590" y="138" width="20" height="2.5" fill="#dc2626" />
+          <circle cx="600" cy="149" r="8" fill="#f8fafc" />
+          <circle cx="597" cy="148" r="2" fill="#0284c7" />
+          <circle cx="603" cy="148" r="2" fill="#0284c7" />
+          <rect x="596" y="155" width="8" height="4" rx="1.5" fill="#f8fafc" />
+          <path d="M663 144 L689 148 L687 174 L663 172 Z" fill="#bae6fd" />
+          <path d="M542 188 L668 184 L656 224 L556 224 Z" fill="#5c2d16" />
+          <path d="M540 185 L670 181 L670 191 L540 195 Z" fill="#9a3412" />
+          <path d="M548 198 Q522 196 516 178 L532 174 Q538 186 552 188 Z" fill="#cbd5e1" />
+          <circle cx="516" cy="173" r="13" fill="#e2e8f0" />
+          <path d="M522 165 A8 8 0 1 1 528 176" fill="none" stroke="#94a3b8" stroke-width="4.5" stroke-linecap="round" />
+          <circle cx="511" cy="171" r="2" fill="#0f172a" />
+          <path d="M535 224 Q545 212 560 220 Q575 214 590 224 Z" fill="#bae6fd" opacity="0.85" />
+        </g>
+      </svg>
+    </div>
+
+    <div class="waves" aria-hidden="true">
+      <svg viewBox="0 0 1200 70" preserveAspectRatio="none"><path d="M0 35 Q75 5 150 35 T300 35 T450 35 T600 35 T750 35 T900 35 T1050 35 T1200 35 V70 H0Z" fill="rgba(3,20,40,.45)"/></svg>
+      <svg viewBox="0 0 1200 70" preserveAspectRatio="none"><path d="M0 35 Q75 5 150 35 T300 35 T450 35 T600 35 T750 35 T900 35 T1050 35 T1200 35 V70 H0Z" fill="rgba(4,30,58,.8)"/></svg>
+    </div>
+
+    <div class="banner-caption">
+      <span class="badge">EAST BLUE NOVATOS</span>
+      <h2>Ficha de Personagem & Guia do Mestre</h2>
+    </div>
+  </header>
+
+  <!-- ========================================================================
+       SEÇÃO 3: CONTAINER PRINCIPAL (ABAS JOGADOR E MESTRE)
+       ======================================================================== -->
+  <main class="container">
+    
+    <!-- ABA VISÃO DO JOGADOR -->
+    <section class="tab-content active" id="tabPlayerSection">
+      <div class="character-bar">
+        <div class="char-selector-group">
+          <label for="characterSelect">Tripulante Ativo:</label>
+          <select id="characterSelect"></select>
+          <button type="button" class="btn-secondary" id="btnNewCharacter">+ Novo Pirata</button>
+          <button type="button" class="btn-danger-outline" id="btnDeleteCharacter" title="Excluir ficha">🗑️ Excluir</button>
+          <button type="button" class="btn-secondary" id="btnExportSheet" title="Baixar a ficha para enviar ao Mestre">📤 Exportar para o Mestre</button>
+        </div>
+
+        <div class="save-group">
+          <span class="save-status" id="saveStatus">Pronto</span>
+          <button type="button" class="btn-primary" id="btnSaveSheet">💾 Salvar Ficha</button>
+        </div>
+      </div>
+
+      <div class="sheet-grid">
+        <!-- COLUNA ESQUERDA: WANTED & VITAIS -->
+        <aside class="left-column">
+          <div class="wanted-poster">
+            <div class="wanted-header">WANTED</div>
+            <div class="wanted-sub">DEAD OR ALIVE</div>
+            <div class="wanted-portrait" id="wantedPortraitContainer">
+              <span id="posterDefaultIcon">🏴‍☠️</span>
+              <img id="posterAvatarImg" class="hidden" alt="Foto do Pirata" />
+            </div>
+            <div class="wanted-name" id="posterNameDisplay">NOVATO SEM NOME</div>
+            <div class="wanted-alias" id="posterAliasDisplay">""</div>
+            <div class="wanted-bounty">
+              <span class="berry-symbol">฿</span>
+              <span id="posterBountyDisplay">0</span>
+            </div>
+            <div class="wanted-footer">MARINE</div>
+          </div>
+
+          <div class="sheet-card vitals-card">
+            <div class="card-header">
+              <h3>❤️ Recursos Vitais (d20)</h3>
+              <button type="button" class="btn-mini" id="btnRest" title="Recuperar recursos">🍖 Descanso</button>
+            </div>
+
+            <div class="vital-block">
+              <div class="vital-label-row">
+                <span>Pontos de Vida (PV) <small>10 + (FOR × 2)</small></span>
+                <div class="vital-inputs">
+                  <input type="number" id="hpCurrent" min="0" />
+                  <span>/</span>
+                  <span id="hpMaxDisplay" class="calc-display">10</span>
+                </div>
+              </div>
+              <div class="progress-bar hp-bar">
+                <div class="progress-fill" id="hpBarFill" style="width: 100%"></div>
+              </div>
+              <div class="quick-adjust">
+                <button type="button" data-target="hp" data-delta="-5">-5</button>
+                <button type="button" data-target="hp" data-delta="-1">-1</button>
+                <button type="button" data-target="hp" data-delta="1">+1</button>
+                <button type="button" data-target="hp" data-delta="5">+5</button>
+              </div>
+            </div>
+
+            <div class="vital-block">
+              <div class="vital-label-row">
+                <span>Classe de Armadura (CA) <small>10 + AGI</small></span>
+                <div class="vital-inputs">
+                  <span id="caDisplay" class="calc-display">10</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="vital-block">
+              <div class="vital-label-row">
+                <span>Estamina (PE) <small>6 + (VON × 2)</small></span>
+                <div class="vital-inputs">
+                  <input type="number" id="staminaCurrent" min="0" />
+                  <span>/</span>
+                  <span id="staminaMaxDisplay" class="calc-display">6</span>
+                </div>
+              </div>
+              <div class="progress-bar stamina-bar">
+                <div class="progress-fill" id="staminaBarFill" style="width: 100%"></div>
+              </div>
+              <div class="quick-adjust">
+                <button type="button" data-target="stamina" data-delta="-3">-3</button>
+                <button type="button" data-target="stamina" data-delta="-1">-1</button>
+                <button type="button" data-target="stamina" data-delta="1">+1</button>
+                <button type="button" data-target="stamina" data-delta="3">+3</button>
+              </div>
+            </div>
+          </div>
+        </aside>
+
+        <!-- COLUNA DIREITA -->
+        <div class="right-columns">
+          <nav class="sheet-tabs" role="tablist" aria-label="Seções da ficha">
+            <button type="button" class="sheet-tab active" role="tab" data-pane="ident">Identidade Pirata</button>
+            <button type="button" class="sheet-tab" role="tab" data-pane="attr">Atributos</button>
+            <button type="button" class="sheet-tab" role="tab" data-pane="paths">Trilhas</button>
+            <button type="button" class="sheet-tab" role="tab" data-pane="lore">História, Aparência &amp; Personalidade</button>
+            <button type="button" class="sheet-tab" role="tab" data-pane="powers">Fruta do Diabo &amp; Haki</button>
+            <span class="sheet-tab-ind"></span>
+          </nav>
+
+          <article class="sheet-card" data-pane="ident">
+            <div class="card-header">
+              <h3>📜 1. Identidade Pirata</h3>
+            </div>
+            <div class="identity-grid">
+              <div class="field">
+                <label for="charName">Nome do Personagem</label>
+                <input type="text" id="charName" placeholder="Ex: Roronoa Zoro" />
+              </div>
+              <div class="field">
+                <label for="charAlias">Título / Alcunha</label>
+                <input type="text" id="charAlias" placeholder="Ex: Caçador de Piratas" />
+              </div>
+              <div class="field">
+                <label for="charRace">Raça</label>
+                <input type="text" id="charRace" list="raceList" maxlength="40" autocomplete="off" placeholder="Escolha ou digite a sua" />
+                <datalist id="raceList"><option value="Humano"><option value="Homem-Peixe"><option value="Sereia"><option value="Gigante"><option value="Anão (Tontatta)"><option value="Mink"><option value="Braços Longos"><option value="Pernas Longas"><option value="Três Olhos"><option value="Pescoço de Cobra"><option value="Lunariano"></datalist>
+              </div>
+              <div class="field">
+                <label for="charStyle">Estilo de Combate</label>
+                <input type="text" id="charStyle" placeholder="Ex: Espadachim, Lutador..." />
+              </div>
+              <div class="field">
+                <label for="charRole">Cargo que Deseja na Tripulação (até 2)</label>
+                <div id="charRole" class="role-picker" role="group" aria-label="Cargo na tripulação"></div>
+              </div>
+              <div class="field">
+                <label for="charBounty">Recompensa Atual (Berries)</label>
+                <input type="number" id="charBounty" min="0" step="100000" value="0" />
+              </div>
+              <div class="field full-width">
+                <label for="charDream">Sonho na Grand Line</label>
+                <input type="text" id="charDream" placeholder="Ex: Encontrar o All Blue" />
+              </div>
+              <div class="field full-width">
+                <label>🖼️ Foto do Personagem (Upload)</label>
+                <div class="avatar-upload-box">
+                  <input type="file" id="charAvatarFile" accept="image/*" />
+                  <small>Selecione a imagem do seu dispositivo para o Cartaz WANTED.</small>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="sheet-card" data-pane="attr">
+            <div class="card-header">
+              <h3>⚔️ 2. Atributos (<span class="pts-total">8</span> Pts / Máx: 4)</h3>
+              <span class="attr-points-counter" id="attrPointsCounter">Gastos: 0/8 Pts</span>
+            </div>
+
+            <div class="attributes-grid four-cols">
+              <div class="attr-box" data-attr="FOR">
+                <div class="attr-top">
+                  <span class="attr-tag">FOR</span>
+                  <button type="button" class="btn-mini coin-detail" data-roll-attr="FOR" title="Rolar com perícia e proficiência">Perícia</button>
+                </div>
+                <h4>Força</h4>
+                <span class="mod-badge" id="modFOR">Mod: 0</span>
+                <div class="attr-coin-wrap">
+                  <button type="button" class="berry-coin-btn" data-coin-attr="FOR" aria-label="Rolar d20 de FOR"><span class="coin-face"><b class="coin-sym">฿</b><b class="coin-val"></b></span></button>
+                  <div class="coin-total" aria-live="polite">Toque na moeda</div>
+                </div>
+                <div class="attr-control">
+                  <input type="number" id="attrFOR" min="0" max="4" value="0" />
+                  <span>/ 4</span>
+                </div>
+              </div>
+
+              <div class="attr-box" data-attr="AGI">
+                <div class="attr-top">
+                  <span class="attr-tag">AGI</span>
+                  <button type="button" class="btn-mini coin-detail" data-roll-attr="AGI" title="Rolar com perícia e proficiência">Perícia</button>
+                </div>
+                <h4>Agilidade</h4>
+                <span class="mod-badge" id="modAGI">Mod: 0</span>
+                <div class="attr-coin-wrap">
+                  <button type="button" class="berry-coin-btn" data-coin-attr="AGI" aria-label="Rolar d20 de AGI"><span class="coin-face"><b class="coin-sym">฿</b><b class="coin-val"></b></span></button>
+                  <div class="coin-total" aria-live="polite">Toque na moeda</div>
+                </div>
+                <div class="attr-control">
+                  <input type="number" id="attrAGI" min="0" max="4" value="0" />
+                  <span>/ 4</span>
+                </div>
+              </div>
+
+              <div class="attr-box" data-attr="AST">
+                <div class="attr-top">
+                  <span class="attr-tag">AST</span>
+                  <button type="button" class="btn-mini coin-detail" data-roll-attr="AST" title="Rolar com perícia e proficiência">Perícia</button>
+                </div>
+                <h4>Astúcia</h4>
+                <span class="mod-badge" id="modAST">Mod: 0</span>
+                <div class="attr-coin-wrap">
+                  <button type="button" class="berry-coin-btn" data-coin-attr="AST" aria-label="Rolar d20 de AST"><span class="coin-face"><b class="coin-sym">฿</b><b class="coin-val"></b></span></button>
+                  <div class="coin-total" aria-live="polite">Toque na moeda</div>
+                </div>
+                <div class="attr-control">
+                  <input type="number" id="attrAST" min="0" max="4" value="0" />
+                  <span>/ 4</span>
+                </div>
+              </div>
+
+              <div class="attr-box" data-attr="VON">
+                <div class="attr-top">
+                  <span class="attr-tag">VON</span>
+                  <button type="button" class="btn-mini coin-detail" data-roll-attr="VON" title="Rolar com perícia e proficiência">Perícia</button>
+                </div>
+                <h4>Vontade</h4>
+                <span class="mod-badge" id="modVON">Mod: 0</span>
+                <div class="attr-coin-wrap">
+                  <button type="button" class="berry-coin-btn" data-coin-attr="VON" aria-label="Rolar d20 de VON"><span class="coin-face"><b class="coin-sym">฿</b><b class="coin-val"></b></span></button>
+                  <div class="coin-total" aria-live="polite">Toque na moeda</div>
+                </div>
+                <div class="attr-control">
+                  <input type="number" id="attrVON" min="0" max="4" value="0" />
+                  <span>/ 4</span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="sheet-card" data-pane="attr" id="skillsCard">
+            <div class="card-header">
+              <h3>🎯 Perícias (Máx: 4)</h3>
+              <span class="attr-points-counter" id="skillsCount">Escolhidas: 0/4</span>
+            </div>
+            <p class="trail-intro">
+              Escolha até <strong>4 perícias</strong>. Não treinado soma <strong>+0</strong> (1d20 + Atributo); treinado soma <strong>+2</strong> (ou <strong>+4</strong> como especialista). CDs: <strong>10</strong> (Fácil/rotina), <strong>14</strong> (Média/pressão), <strong>18</strong> (Difícil/extremo).
+            </p>
+            <div id="skillsHost"></div>
+          </article>
+
+          <article class="sheet-card" data-pane="attr">
+            <div class="card-header">
+              <h3>🗡️ 3. Equipamentos & Armas</h3>
+            </div>
+            <div class="combat-inventory-grid">
+              <div class="field">
+                <label for="weaponPrimary">Arma Principal</label>
+                <input type="text" id="weaponPrimary" placeholder="Escolha no arsenal ou digite a sua" />
+              </div>
+
+              <div class="field">
+                <label>Inventário & Itens</label>
+                <div class="add-item-form">
+                  <input type="text" id="newItemName" placeholder="Digite um item ou use o catálogo..." />
+                  <button type="button" class="btn-secondary" id="btnAddItem">+</button>
+                </div>
+                <ul class="inventory-list" id="inventoryList"></ul>
+              </div>
+            </div>
+          </article>
+
+          <article class="sheet-card" data-pane="paths" id="trailsCard">
+            <div class="card-header">
+              <h3>🧭 4. Trilhas</h3>
+              <span class="attr-points-counter" id="trailsCount"></span>
+            </div>
+            <p class="trail-intro">Escolha <strong>1 trilha</strong>. Ela começa no nível 1, e o Mestre libera os próximos níveis durante a campanha.</p>
+            <div id="trailsHost"></div>
+          </article>
+
+          <article class="sheet-card" data-pane="lore" id="loreCard">
+            <div class="card-header">
+              <h3>📖 5. História, Aparência & Personalidade</h3>
+              <span class="attr-points-counter" id="loreCount"></span>
+            </div>
+            <div class="lore-tabs" role="tablist">
+              <button type="button" class="lore-tab active" role="tab" data-lore="story">📜 História</button>
+              <button type="button" class="lore-tab" role="tab" data-lore="appearance">🪞 Aparência</button>
+              <button type="button" class="lore-tab" role="tab" data-lore="personality">🎭 Personalidade</button>
+              <span class="lore-ind"></span>
+            </div>
+            <div class="lore-panes">
+              <div class="lore-pane active" data-pane="story">
+                <textarea id="charStory" rows="9" maxlength="5000" aria-label="História do personagem" placeholder="De onde você veio? O que te levou ao mar? Quem você deixou para trás, e quem tenta alcançar?"></textarea>
+              </div>
+              <div class="lore-pane" data-pane="appearance">
+                <textarea id="charAppearance" rows="9" maxlength="5000" aria-label="Aparência do personagem" placeholder="Altura, cabelo, cicatrizes, roupas, acessórios. O que as pessoas notam primeiro em você?"></textarea>
+              </div>
+              <div class="lore-pane" data-pane="personality">
+                <textarea id="charPersonality" rows="9" maxlength="5000" aria-label="Personalidade do personagem" placeholder="Como você fala e age? Do que tem medo, o que te faz rir, o que você nunca perdoaria?"></textarea>
+              </div>
+            </div>
+          </article>
+
+          <article class="sheet-card" data-pane="powers">
+            <div class="card-header">
+              <h3>🍈 6. Fruta do Diabo & Haki</h3>
+            </div>
+
+            <div class="powers-layout">
+              <div class="akuma-box">
+                <h4>Poder da Fruta do Diabo</h4>
+                <div class="lock-veil" data-lock="fruit"><svg viewBox="0 0 24 24" fill="none" stroke="#c79a4a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/><circle cx="12" cy="16" r="1.3" fill="#c79a4a"/></svg><strong>Fruta do Diabo bloqueada</strong><span>O Mestre vai liberar na hora certa da história.</span></div>
+                <div class="akuma-inputs-grid">
+                  <input type="text" id="devilFruitName" placeholder="Nome da Fruta" />
+                  <select id="devilFruitType">
+                    <option value="Paramecia">Paramecia</option>
+                    <option value="Zoan">Zoan</option>
+                    <option value="Logia">Logia</option>
+                  </select>
+                </div>
+                <div class="field mt-sm">
+                  <label for="devilFruitTech">Técnica Inicial (Custo PE)</label>
+                  <input type="text" id="devilFruitTech" placeholder="Ex: Pistol / Transformação" />
+                </div>
+              </div>
+
+              <div class="haki-box">
+                <h4>Haki (Início de Campanha)</h4>
+                <div class="lock-veil" data-lock="haki"><svg viewBox="0 0 24 24" fill="none" stroke="#c79a4a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/><circle cx="12" cy="16" r="1.3" fill="#c79a4a"/></svg><strong>Haki bloqueado</strong><span>Será despertado pelo Mestre durante a aventura.</span></div>
+                <p class="haki-notice">🔒 O Haki começa totalmente bloqueado para novatos. Será despertado pelo Mestre na história.</p>
+                <div class="haki-status-badge">Status: <strong>Bloqueado</strong></div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABA VISÃO DO MESTRE (GUIA E BESTIÁRIO / INIMIGOS) -->
+    <section class="tab-content" id="tabMasterSection">
+      <div class="master-dashboard">
+        
+        <!-- Ferramenta de Rolagem do Mestre -->
+        <div class="sheet-card">
+          <div class="card-header">
+            <h3>📜 Central do Mestre (Guia de Regras d20)</h3>
+          </div>
+          <div class="master-grid">
+            <div class="master-panel">
+              <h4>🎯 Classes de Dificuldade (CD) Padrão</h4>
+              <ul>
+                <li><strong>Fácil (CD 10):</strong> Ações simples ou com pouca oposição.</li>
+                <li><strong>Média (CD 12-14):</strong> Ações sob pressão, saltos longos ou ataques mirados.</li>
+                <li><strong>Difícil (CD 15-18):</strong> Tarefas complexas, consertos navais, enganar autoridades.</li>
+                <li><strong>Heroica (CD 20+):</strong> Feitos dignos de lendas na Grand Line.</li>
+              </ul>
+            </div>
+
+            <div class="master-panel">
+              <h4>⚡ Ferramenta de Rolagem do Mestre (d20)</h4>
+              <div class="master-roll-box">
+                <div class="control-box">
+                  <label for="masterModInput">Modificador do NPC/Teste</label>
+                  <input type="number" id="masterModInput" min="-5" max="10" value="0" />
+                </div>
+                <button type="button" class="btn-primary" id="btnMasterRoll">🪙 Rolar d20 do Mestre</button>
+              </div>
+              <div class="master-roll-result" id="masterRollResult">Clique para testar uma rolagem rápida de Mestre.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TRIPULAÇÃO: FICHAS DOS JOGADORES -->
+        <div class="sheet-card mt-lg" id="crewCard">
+          <div class="card-header">
+            <h3>🏴‍☠️ Tripulação & Fichas dos Jogadores <small id="crewCount" class="crew-count"></small></h3>
+            <div>
+              <button type="button" class="btn-secondary" id="btnImportSheet">📥 Importar ficha</button>
+              <input type="file" id="importSheetFile" accept=".json,application/json" multiple hidden />
+            </div>
+          </div>
+          <div class="crew-list" id="crewList"></div>
+        </div>
+
+        <!-- GERENCIADOR DE INIMIGOS / BESTIÁRIO -->
+        <div class="sheet-card mt-lg">
+          <div class="card-header">
+            <h3>👹 Gerenciador de Inimigos & Bestiário da Sessão</h3>
+            <button type="button" class="btn-primary" id="btnToggleEnemyForm">+ Criar Novo Inimigo</button>
+          </div>
+
+          <div class="enemy-form-box hidden" id="enemyFormContainer">
+            <h4>Adicionar Inimigo Personalizado ao Bestiário</h4>
+            <div class="enemy-form-grid">
+              <div class="field">
+                <label>Nome do Inimigo / Chefe</label>
+                <input type="text" id="enName" placeholder="Ex: Capitão da Marinha Corrompido" />
+              </div>
+              <div class="field">
+                <label>Tipo / Facção</label>
+                <input type="text" id="enType" placeholder="Ex: Oficial da Marinha (Nível 2)" />
+              </div>
+              <div class="field">
+                <label>Pontos de Vida (PV)</label>
+                <input type="number" id="enHP" value="0" />
+              </div>
+              <div class="field">
+                <label>Classe de Armadura (CA)</label>
+                <input type="number" id="enCA" value="0" />
+              </div>
+              <div class="field">
+                <label>Modificador de Ataque / Atributo</label>
+                <input type="number" id="enMod" value="0" />
+              </div>
+              <div class="field">
+                <label>Ataques & Técnicas Especiais</label>
+                <input type="text" id="enTech" placeholder="Ex: Espada Tripla / Soco de Ferro" />
+              </div>
+            </div>
+            <div class="enemy-form-actions mt-sm">
+              <button type="button" class="btn-primary" id="btnSaveEnemy">💾 Salvar Inimigo na Lista</button>
+              <button type="button" class="btn-secondary" id="btnCancelEnemy">Cancelar</button>
+            </div>
+          </div>
+
+          <div class="enemies-list-container mt-md" id="enemiesListContainer"></div>
+        </div>
+
+        <!-- Notas de Campanha -->
+        <div class="sheet-card mt-lg">
+          <div class="card-header">
+            <h3>⚓ Notas de Campanha & Balanceamento (East Blue)</h3>
+          </div>
+          <div class="campaign-notes">
+            <div class="note-box">
+              <h4>1. Logias e Paramecias para Nível 1</h4>
+              <p>Usuários de Logia <strong>não são imunes de graça</strong>. Devem gastar Reação e 2 PE para tentar desviar usando o elemento (exigindo teste de Agilidade).</p>
+            </div>
+            <div class="note-box">
+              <h4>2. A Maldição da Água e Kairoseki</h4>
+              <p>Sair acima dos joelhos na água do mar ou algemado com Kairoseki resulta em <strong>paralisia total</strong> e incapacidade de usar Estamina (PE).</p>
+            </div>
+            <div class="note-box">
+              <h4>3. O Gancho Inicial</h4>
+              <p><em>"A Ilha do Amanhecer e o Capitão Corrompido"</em>: O bando se une para roubar um barco ou salvar um NPC de um tirano da Marinha no East Blue, garantindo a 1ª Recompensa em Berries!</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ========================================================================
+       SEÇÃO 4: MODAL DE ROLAGEM DE DADOS COM MOEDAS BERRIE (SEM SUCESSO/FALHA)
+       ======================================================================== -->
+  <div class="modal-backdrop hidden" id="diceModal">
+    <div class="dice-modal">
+      <div class="modal-header">
+        <div>
+          <span class="modal-tag">GRAND LINE d20 • TESOURO DOS DADOS</span>
+          <h3 id="rollTitle">Teste de Atributo</h3>
+        </div>
+        <button type="button" class="btn-close" id="btnCloseDiceModal">✕</button>
+      </div>
+
+      <div class="roll-controls">
+        <div class="control-box">
+          <label for="rollSkillName">Perícia ou Ação Usada</label>
+          <input type="text" id="rollSkillName" placeholder="Ex: Acrobacia, Luta, Furtividade..." />
+        </div>
+        <div class="control-box">
+          <label for="rollProficient">Proficiência / Perícia</label>
+          <select id="rollProficient">
+            <option value="0">Não Treinado (+0)</option>
+            <option value="2">Treinado (+2)</option>
+            <option value="4">Especialista (+4)</option>
+          </select>
+        </div>
+        <button type="button" class="btn-primary" id="btnReroll">🪙 Rolar d20 com Som</button>
+      </div>
+
+      <div class="dice-arena" id="diceArena"></div>
+
+      <div class="roll-summary" id="rollSummary"></div>
+    </div>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="script.js"></script>
+  <script src="effects.js"></script>
+  <script src="crew.js"></script>
+  <script src="catalog.js"></script>
+  <script src="trails.js"></script>
+  <script src="polish.js"></script>
+</body>
+</html>
